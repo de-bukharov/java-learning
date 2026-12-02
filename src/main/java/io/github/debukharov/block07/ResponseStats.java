@@ -27,11 +27,11 @@ public class ResponseStats {
 
     static int maxIndex(int[] values) {
         int maxIndex = 0;
-        int maxValues = values[0];
-        for (int i = 0; i <= values.length - 1; i++) {
-            if (values[i] >= maxValues) {
+        int maxValue = values[0];
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] > maxValue) {
                 maxIndex = i;
-                maxValues = values[i];
+                maxValue = values[i];
             }
         }
         return maxIndex;
@@ -61,18 +61,20 @@ public class ResponseStats {
 
     public static void main(String[] args) {
         int[] times = {120, 340, 95, 1200, 210};
-        int[] evenAray = {1, 2, 3, 4};
+        int[] evenArray = {1, 2, 3, 4};
         check("sum = 1965", sum(times) == 1965);
         check("average = 393.0", average(times) == 393.0);
         check("average {1, 2} = 1.5", average(new int[]{1, 2}) == 1.5);
         check("countAbove 300 = 2", countAbove(times, 300) == 2);
         check("maxIndex = 3", maxIndex(times) == 3);
+        check("maxIndex = 0", maxIndex(new int[]{5, 1, 2}) == 0);
+        check("maxIndex = 0, когда 2 максимума", maxIndex(new int[]{5, 1, 5}) == 0);
 
         reverse(times);
-        reverse(evenAray);
+        reverse(evenArray);
         check("после reverse первый = 210", times[0] == 210);
         check("после reverse последний = 120", times[4] == 120);
-        check("reverse четного массива первый = 4", evenAray[0] == 4);
-        check("reverse четного массива последний = 1", evenAray[3] == 1);
+        check("reverse четного массива первый = 4", evenArray[0] == 4);
+        check("reverse четного массива последний = 1", evenArray[3] == 1);
     }
 }
