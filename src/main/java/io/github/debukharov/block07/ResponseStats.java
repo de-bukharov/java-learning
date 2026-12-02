@@ -1,0 +1,78 @@
+package io.github.debukharov.block07;
+
+
+public class ResponseStats {
+    static int sum(int[] values) {
+        int sum = 0;
+        for (int i = 0; i < values.length; i++) {
+            sum += values[i];
+        }
+        return sum;
+    }
+
+    static double average(int[] values) {
+        double result = (double) sum(values) / values.length;
+        return result;
+    }
+
+    static int countAbove(int[] values, int threshold) {
+        int count = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] > threshold) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    static int maxIndex(int[] values) {
+        int maxIndex = 0;
+        int maxValues = values[0];
+        for (int i = 0; i <= values.length - 1; i++) {
+            if (values[i] >= maxValues) {
+                maxIndex = i;
+                maxValues = values[i];
+            }
+        }
+        return maxIndex;
+    }
+
+    static void reverse(int[] values) {
+        int i = 0;
+        int j = values.length - 1;
+        int temp;
+
+        while (i < j) {
+            temp = values[i];
+            values[i] = values[j];
+            values[j] = temp;
+            i++;
+            j--;
+        }
+    }
+
+    static void check(String name, boolean condition) {
+        if (condition) {
+            System.out.println("OK: " + name);
+        } else {
+            System.out.println("FAIL: " + name);
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] times = {120, 340, 95, 1200, 210};
+        int[] evenAray = {1, 2, 3, 4};
+        check("sum = 1965", sum(times) == 1965);
+        check("average = 393.0", average(times) == 393.0);
+        check("average {1, 2} = 1.5", average(new int[]{1, 2}) == 1.5);
+        check("countAbove 300 = 2", countAbove(times, 300) == 2);
+        check("maxIndex = 3", maxIndex(times) == 3);
+
+        reverse(times);
+        reverse(evenAray);
+        check("после reverse первый = 210", times[0] == 210);
+        check("после reverse последний = 120", times[4] == 120);
+        check("reverse четного массива первый = 4", evenAray[0] == 4);
+        check("reverse четного массива последний = 1", evenAray[3] == 1);
+    }
+}
