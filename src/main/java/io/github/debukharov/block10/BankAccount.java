@@ -8,35 +8,44 @@ public class BankAccount {
 
 
     public BankAccount(String owner) {
+        if (owner == null) {
+            throw new IllegalArgumentException("Владелец null");
+        }
+        if (owner.isBlank()) {
+            throw new IllegalArgumentException("Владелец не заполнен");
+        }
         this.owner = owner;
     }
 
-    public String getOwner(){
+    public String getOwner() {
         return owner;
     }
 
-    public BigDecimal getBalance(){
+    public BigDecimal getBalance() {
         return balance;
     }
 
-    public BigDecimal deposit(BigDecimal sum){
-        BigDecimal zero  = BigDecimal.ZERO;
-        if (sum.compareTo(zero) > 0){
-            balance = balance.add(sum);
-        }else {
-            System.out.println("Ошибка депозита!");
+    private void validateAmount(BigDecimal sum) {
+        if (sum == null) {
+            throw new IllegalArgumentException("Сумма null");
         }
+        if (sum.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Сумма нулевая или отрицательная");
+        }
+    }
+
+    public BigDecimal deposit(BigDecimal sum) {
+        validateAmount(sum);
+        balance = balance.add(sum);
         return balance;
     }
 
-    public BigDecimal withdraw(BigDecimal sum){
-        BigDecimal zero  = BigDecimal.ZERO;
-        if (sum.compareTo(zero) > 0 && balance.compareTo(sum) >= 0){
-            balance = balance.subtract(sum);
-        }else {
-            System.out.println("Ошибка снятия!");
+    public BigDecimal withdraw(BigDecimal sum) {
+        validateAmount(sum);
+        if (balance.compareTo(sum) < 0) {
+            throw new IllegalStateException("Сумма снятия больше чем баланс");
         }
+        balance = balance.subtract(sum);
         return balance;
     }
 }
-
